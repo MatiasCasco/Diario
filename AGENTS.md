@@ -86,15 +86,15 @@ vista móvil.
 
 ## Navegador (WSL2 → Windows)
 
-- Usa siempre Microsoft Edge de Windows invocándolo desde WSL con `powershell.exe`.
-- No instales navegadores en WSL y no uses `gio open`.
-- Distro WSL: `Ubuntu`.
-- Ruta UNC: `\\wsl.localhost\Ubuntu\home\matias\diario-de-estudio\index.html`.
+- Usa Microsoft Edge de Windows desde WSL mediante `powershell.exe`.
+- No instales navegadores en WSL ni utilices `gio open`.
+- Trabaja siempre desde la raíz del proyecto.
+- Obtén la ruta UNC del archivo HTML dinámicamente mediante `wslpath -w`.
+- No utilices rutas absolutas que dependan del usuario o de la instalación local.
 
-### Comando para abrir el proyecto en Microsoft Edge
+### Comando para abrir el proyecto
 
 ```bash
-powershell.exe -NoProfile -Command "Start-Process -FilePath 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' -ArgumentList '\\\\wsl.localhost\\Ubuntu\\home\\matias\\diario-de-estudio\\index.html'"
+EDGE_URL="$(wslpath -w "$PWD/index.html")"
+powershell.exe -NoProfile -Command "Start-Process msedge.exe -ArgumentList '$EDGE_URL'"
 ```
-
-- Si hace falta servidor, levántalo en WSL (`python3 -m http.server PUERTO`) y accede desde Edge a `http://localhost:PUERTO`.

@@ -12,7 +12,7 @@
           "chrome-devtools-mcp@latest",
           "--no-usage-statistics",
           "--executablePath",
-          "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+          "%PROGRAMFILES(X86)%\\Microsoft\\Edge\\Application\\msedge.exe",
           "--headless"
         ]
       }
