@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef1f5">
+  <title>Diario de Estudio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="heatmap.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="contenedor">
+    <header class="cabecera">
+      <h1>Diario de Estudio</h1>
+      <p class="entradilla">Registra cada sesión y mira cómo crece tu constancia.</p>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <p id="aviso-datos" class="aviso-datos" role="alert" hidden></p>
+
+      <section class="tarjeta resumen" aria-labelledby="titulo-racha">
+        <div class="resumen-racha">
+          <h2 id="titulo-racha" class="titulo-seccion">Tu racha</h2>
+          <div class="racha-valor">
+            <span class="fuego" aria-hidden="true">🔥</span>
+            <span id="racha" aria-live="polite">0</span>
+          </div>
+          <p id="racha-texto" class="racha-texto">días seguidos</p>
+        </div>
+
+        <div class="resumen-datos" aria-live="polite">
+          <p class="mejor-racha">
+            <span class="trofeo" aria-hidden="true">🏆</span>
+            Mejor racha: <strong id="mejor-racha">0</strong>
+            <span id="mejor-racha-texto">días</span>
+          </p>
+          <p class="total-semanal">
+            Total semanal: <strong id="total-semanal">0 min</strong>
+          </p>
+          <p class="dias-mes">
+            Días estudiados en <span id="mes-actual">diciembre</span>: <strong id="dias-mes">0</strong>
+          </p>
+        </div>
+      </section>
+
+      <section class="tarjeta mapa-calor" aria-labelledby="titulo-mapa">
+        <h2 id="titulo-mapa" class="titulo-seccion">Constancia</h2>
+
+        <div class="mapa-desplazable">
+          <div id="mapa-meses" class="mapa-meses" aria-hidden="true"></div>
+          <div class="mapa-cuerpo">
+            <div id="mapa-dias" class="mapa-dias" aria-hidden="true"></div>
+            <div
+              id="mapa-cuadricula"
+              class="mapa-cuadricula"
+              role="grid"
+              aria-label="Mapa de calor de las últimas 12 semanas"
+              aria-rowcount="7"
+              aria-colcount="12"
+            ></div>
+          </div>
+        </div>
+
+        <p class="mapa-ayuda">Más intensidad = más minutos estudiados.</p>
+
+        <ul class="mapa-leyenda" aria-label="Intensidad por minutos estudiados">
+          <li><span class="muestra nivel-0" aria-hidden="true"></span>Sin sesión</li>
+          <li><span class="muestra nivel-1" aria-hidden="true"></span>1–29 min</li>
+          <li><span class="muestra nivel-2" aria-hidden="true"></span>30–59 min</li>
+          <li><span class="muestra nivel-3" aria-hidden="true"></span>60–119 min</li>
+          <li><span class="muestra nivel-4" aria-hidden="true"></span>120 min o más</li>
+        </ul>
+      </section>
+
+      <section class="tarjeta respaldo" aria-labelledby="titulo-respaldo">
+        <h2 id="titulo-respaldo" class="titulo-seccion">Respaldo del historial</h2>
+        <p class="respaldo-texto">Guarda una copia de todas tus sesiones o restaura un respaldo anterior.</p>
+
+        <div class="respaldo-acciones">
+          <button type="button" id="boton-exportar">Exportar historial</button>
+          <button type="button" id="boton-importar">Importar respaldo</button>
+          <button type="button" id="boton-descargar-original" hidden>Descargar datos originales</button>
+          <button type="button" id="boton-descargar-respaldo" hidden>Descargar respaldo local</button>
+        </div>
+
+        <input type="file" id="archivo-importar" accept=".json,application/json" hidden>
+        <p id="mensaje-respaldo" class="mensaje-respaldo" role="status"></p>
+      </section>
+
+      <div class="disposicion">
+        <section class="tarjeta" aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario" class="titulo-seccion">Nueva sesión</h2>
+          <form id="formulario" class="formulario" autocomplete="off">
+            <div class="campo">
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" name="fecha" autocomplete="off" required>
+            </div>
+            <div class="campo">
+              <label for="tema">Tema</label>
+              <input type="text" id="tema" name="tema" autocomplete="off" required>
+            </div>
+            <div class="campo">
+              <label for="minutos">Minutos</label>
+              <input type="number" id="minutos" name="minutos" min="1" step="1" inputmode="numeric" autocomplete="off" required>
+            </div>
+            <button type="submit">Guardar sesión</button>
+          </form>
+          <p id="mensaje-formulario" class="mensaje-formulario" role="alert" hidden></p>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="titulo-sesiones">
+          <h2 id="titulo-sesiones" class="titulo-seccion">Sesiones</h2>
+          <p id="mensaje-vacio" class="mensaje-vacio">Todavía no hay sesiones. Registra la primera arriba.</p>
+          <ul id="lista-sesiones" class="lista" tabindex="0" aria-label="Sesiones registradas"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div
+    id="detalle-dia"
+    class="detalle-dia"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="detalle-fecha"
+    hidden
+  >
+    <p id="detalle-fecha" class="detalle-fecha"></p>
+    <p id="detalle-total" class="detalle-total"></p>
+    <ul id="detalle-temas" class="detalle-temas"></ul>
+    <button type="button" id="detalle-cerrar" class="detalle-cerrar">Cerrar</button>
+  </div>
+</body>
+</html>

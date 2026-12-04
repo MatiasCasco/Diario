@@ -1,0 +1,59 @@
+
+# =====================================
+# OpenCode - sesiones locales
+# =====================================
+/session-*.md
+.opencode/sessions/
+
+# =====================================
+# Variables de entorno y secretos
+# =====================================
+.env
+.env.*
+!.env.example
+!.env.template
+credentials.json
+service-account.json
+secrets.json
+*.pem
+*.key
+
+# =====================================
+# Dependencias
+# =====================================
+node_modules/
+
+# =====================================
+# Logs y archivos temporales
+# =====================================
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# =====================================
+# Cachés y builds
+# =====================================
+.cache/
+.turbo/
+.vite/
+coverage/
+dist/
+build/
+
+# =====================================
+# Sistema operativo
+# =====================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# =====================================
+# IDE
+# =====================================
+.idea/
+.vscode/*
+!.vscode/extensions.json
